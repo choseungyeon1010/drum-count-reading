@@ -117,13 +117,65 @@ main{max-width:920px;padding:16px 12px calc(var(--dock-height,145px) + 18px)}
 .complexity-note{color:var(--muted);font-size:12px;margin:10px 0 0;line-height:1.55}
 @media(max-width:360px){.complexity-trigger{gap:4px;padding:4px 3px}.complexity-label{font-size:10px}.complexity-stars{font-size:16px;letter-spacing:0}}
 @media(max-width:315px){.score-head h2{font-size:14px}.complexity-label{font-size:9px}.complexity-stars{font-size:15px}}
-</style></head><body><main><header class="app-header"><h1>Rhythm Counting Training</h1><span class="version">v3.2</span></header>
+/* v3.3 draft · restrained progress controls, separate from reading surface */
+.progress-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:0 0 10px}
+.progress-overview{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;background:#15202a;border:1px solid var(--line);padding:7px 10px;border-radius:9px;min-height:43px;text-align:left;width:100%}
+.progress-level{font-size:15px;font-weight:800;color:var(--accent);white-space:nowrap}
+.progress-meter{display:grid;gap:3px;min-width:0}
+.progress-xp{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.progress-track{height:5px;border-radius:8px;background:#334353;overflow:hidden}
+.progress-track>span{display:block;height:100%;background:var(--accent);border-radius:inherit;transition:width .18s}
+.progress-daily{font-size:11px;color:var(--muted);white-space:nowrap}
+#openProgress{font-size:12px;font-weight:700;padding:7px 11px;min-height:43px;white-space:nowrap}
+.progress-dialog{width:min(500px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid #435364;border-radius:15px;background:var(--panel);color:var(--text);padding:16px;box-shadow:0 18px 64px #0009}
+.progress-dialog::backdrop{background:#050910c9}
+.progress-dialog section{margin:15px 0 0;padding-top:13px;border-top:1px solid var(--line)}
+.progress-dialog h3{font-size:14px;margin:0 0 8px}
+.progress-dialog p{font-size:12px;line-height:1.55;margin:5px 0}
+.progress-account{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.progress-account>button{font-size:12px;min-height:38px;padding:7px 10px}
+.progress-account #accountState{flex:1 1 90px;min-width:0;overflow-wrap:anywhere;font-size:12px;color:var(--muted)}
+.progress-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.progress-stats div{background:#111a23;border-radius:7px;padding:8px 4px;text-align:center}
+.progress-stats strong{font-size:17px;display:block;color:var(--text);font-variant-numeric:tabular-nums}
+.progress-stats span{font-size:10px;color:var(--muted)}
+.progress-list{display:grid;gap:10px}
+.progress-item{display:grid;grid-template-columns:1fr auto;gap:4px 7px;align-items:center;font-size:13px}
+.progress-item .progress-track{grid-column:1/-1}
+.progress-item small{color:var(--muted);font-size:11px;white-space:nowrap}
+.progress-item.done>span{color:var(--accent)}
+.progress-item.done .progress-track>span{background:var(--accent)}
+.progress-award{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;padding-top:8px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.progress-award strong{color:#edbd62;white-space:nowrap;font-size:15px}
+.progress-award[hidden],.progress-account button[hidden],#syncDetail[hidden]{display:none!important}
+@media(max-width:360px){.progress-bar{gap:6px}.progress-overview{padding:7px;gap:5px}.progress-level{font-size:14px}.progress-daily{font-size:10px}#openProgress{padding:7px 9px}}
+@media(prefers-reduced-motion:reduce){.progress-track>span{transition:none}}
+</style></head><body><main><header class="app-header"><h1>Rhythm Counting Training</h1><span class="version">v3.3</span></header>
+<div class="progress-bar" aria-label="나의 훈련 기록">
+  <button id="progressOverview" class="progress-overview" type="button" aria-haspopup="dialog" aria-controls="progressDialog">
+    <span id="progressLevel" class="progress-level">Lv. 1</span>
+    <span class="progress-meter"><span id="progressXp" class="progress-xp">0 / 100 XP</span><span class="progress-track"><span id="progressFill" style="width:0%"></span></span></span>
+    <span id="progressDaily" class="progress-daily">오늘 0/3</span>
+  </button>
+  <button id="openProgress" type="button" aria-haspopup="dialog" aria-controls="progressDialog">내 기록</button>
+</div>
+
 <div class="training-modes" role="group" aria-label="훈련 모드"><button type="button" id="modeBasic" aria-pressed="true">기초</button><button type="button" id="modeReading" aria-pressed="false">독보</button><button type="button" id="modeSight" aria-pressed="false">초견</button></div><p id="modeDesc" class="mode-desc" aria-live="polite"></p>
-<section class="panel score-panel"><div class="row between score-head"><h2>리듬 악보</h2><button class="complexity-trigger" id="complexityButton" type="button" aria-haspopup="dialog" aria-controls="complexityDialog" aria-label="악보 복잡도 계산 중"><span class="complexity-label">악보 복잡도</span><span class="complexity-stars" id="complexityStars" aria-hidden="true"><span class="star-empty">☆☆☆☆☆</span></span></button></div><div id="score" class="score"></div><p id="modeInfo" class="small"></p><div class="assessment" id="assessment" hidden aria-live="polite"><div class="assess-head"><span id="assessTitle">타격 결과</span><span id="assessScore" class="assess-score"></span></div><div class="assess-stats"><div><strong id="hitCount">–</strong><span>정확</span></div><div><strong id="missCount">–</strong><span>누락</span></div><div><strong id="extraCount">–</strong><span>추가</span></div><div><strong id="timingError">–</strong><span>평균 오차</span></div></div><p id="assessDesc" class="assess-desc"></p></div></section>
-<details class="panel settings-panel" open><summary><h2>훈련 설정</h2><span class="settings-chevron" aria-hidden="true">⌄</span></summary><div class="settings"><label class="field">음표 조합<select id="division"><option value="4">4분음표 · 1 2 3 4</option><option value="2">8분음표 · 1 n 2 n 3 n 4 n</option><option value="1">16분음표 · 1 e n a …</option><option value="4,2">혼합 · 4분 + 8분</option><option value="4,1">혼합 · 4분 + 16분</option><option value="2,1">혼합 · 8분 + 16분</option><option value="4,2,1" selected>정규 혼합 · 4분 + 8분 + 16분</option><option value="3">3연음 · 셋잇단음표</option><option value="6">6연음 · 여섯잇단음표</option><option value="3,6">혼합 · 3연음 + 6연음</option><option value="2,3">혼합 · 8분 + 3연음</option><option value="1,6">혼합 · 16분 + 6연음</option><option value="4,2,1,3,6">전체 혼합 · 정규 + 3·6연음</option></select></label><label class="field">리듬 난이도<select id="level"><option value="anchor">1 · 정박 / 엇박</option><option value="single">2 · 한 박에 한 타</option><option value="pair">3 · 한 박에 두 타</option><option value="mix" selected>4 · 자유 조합 / 쉼표</option></select></label><label class="field">악보 길이<select id="bars"><option value="1">1마디</option><option value="2">2마디</option><option value="4">4마디</option></select></label><label class="field">메트로놈 클릭<select id="clicks"><option value="4">4분음표</option><option value="2">8분음표</option><option value="1">16분음표</option><option value="3">3연음 클릭</option><option value="6">6연음 클릭</option><option value="auto">자동 · 각 박의 최소 음가</option></select></label><label class="field">쉼표 비율 (자유 조합)<select id="restRate"><option value="0">0% · 음표만</option><option value="10">10% · 아주 적게</option><option value="15" selected>15% · 기본 권장</option><option value="25">25% · 보통</option><option value="35">35% · 많게</option><option value="50">50% · 집중 훈련</option></select><span id="restHint" class="small">4단계에서 적용 · 음표/쉼표 개수 기준</span></label><label class="field">집중 패턴<select id="focus"><option value="all">전체 리듬</option><option value="offbeat">엇박 · n</option><option value="sixteenth">16분 사이박 · e/a</option><option value="tuplet">연음의 사이박</option><option value="rests">쉼표 읽기</option></select></label></div><div class="training-toggles"><label class="toggle"><input id="counts" type="checkbox" checked>카운팅 표시</label><label class="toggle"><input id="cursor" type="checkbox" checked>현재 위치 표시</label><label class="toggle"><input id="loop" type="checkbox" checked>반복</label><label class="toggle"><input id="tapEnabled" type="checkbox" checked>터치 판정</label><span id="savedHint" class="save-note" hidden>설정 자동 저장</span></div></details>
+<section class="panel score-panel"><div class="row between score-head"><h2>리듬 악보</h2><button class="complexity-trigger" id="complexityButton" type="button" aria-haspopup="dialog" aria-controls="complexityDialog" aria-label="난이도 계산 중"><span class="complexity-label">난이도</span><span class="complexity-stars" id="complexityStars" aria-hidden="true"><span class="star-empty">☆☆☆☆☆</span></span></button></div><div id="score" class="score"></div><p id="modeInfo" class="small"></p><div class="assessment" id="assessment" hidden aria-live="polite"><div class="assess-head"><span id="assessTitle">타격 결과</span><span id="assessScore" class="assess-score"></span></div><div class="assess-stats"><div><strong id="hitCount">–</strong><span>정확</span></div><div><strong id="missCount">–</strong><span>누락</span></div><div><strong id="extraCount">–</strong><span>추가</span></div><div><strong id="timingError">–</strong><span>평균 오차</span></div></div><p id="assessDesc" class="assess-desc"></p><div id="progressAward" class="progress-award" hidden><strong id="earnedXp"></strong><span id="earnedNote"></span></div></div></section>
+<details class="panel settings-panel" open><summary><h2>훈련 설정</h2><span class="settings-chevron" aria-hidden="true">⌄</span></summary><div class="settings"><label class="field">음표 조합<select id="division"><option value="4">4분음표 · 1 2 3 4</option><option value="2">8분음표 · 1 n 2 n 3 n 4 n</option><option value="1">16분음표 · 1 e n a …</option><option value="4,2">혼합 · 4분 + 8분</option><option value="4,1">혼합 · 4분 + 16분</option><option value="2,1">혼합 · 8분 + 16분</option><option value="4,2,1" selected>정규 혼합 · 4분 + 8분 + 16분</option><option value="3">3연음 · 셋잇단음표</option><option value="6">6연음 · 여섯잇단음표</option><option value="3,6">혼합 · 3연음 + 6연음</option><option value="2,3">혼합 · 8분 + 3연음</option><option value="1,6">혼합 · 16분 + 6연음</option><option value="4,2,1,3,6">전체 혼합 · 정규 + 3·6연음</option></select></label><label class="field">리듬 난이도<select id="level"><option value="anchor">1 · 정박 / 엇박</option><option value="single">2 · 한 박에 한 타</option><option value="pair">3 · 한 박에 두 타</option><option value="mix" selected>4 · 자유 조합 / 쉼표</option></select></label><label class="field">악보 길이<select id="bars"><option value="1">1마디</option><option value="2" selected>2마디</option><option value="4">4마디</option></select></label><label class="field">메트로놈 클릭<select id="clicks"><option value="4" selected>4분음표</option><option value="2">8분음표</option><option value="1">16분음표</option><option value="3">3연음 클릭</option><option value="6">6연음 클릭</option><option value="auto">자동 · 각 박의 최소 음가</option></select></label><label class="field">쉼표 비율 (자유 조합)<select id="restRate"><option value="0">0% · 음표만</option><option value="10">10% · 아주 적게</option><option value="15" selected>15% · 기본 권장</option><option value="25">25% · 보통</option><option value="35">35% · 많게</option><option value="50">50% · 집중 훈련</option></select><span id="restHint" class="small">4단계에서 적용 · 음표/쉼표 개수 기준</span></label><label class="field">집중 패턴<select id="focus"><option value="all">전체 리듬</option><option value="offbeat">엇박 · n</option><option value="sixteenth">16분 사이박 · e/a</option><option value="tuplet">연음의 사이박</option><option value="rests" selected>쉼표 읽기</option></select></label></div><div class="training-toggles"><label class="toggle"><input id="counts" type="checkbox" checked>카운팅 표시</label><label class="toggle"><input id="cursor" type="checkbox" checked>현재 위치 표시</label><label class="toggle"><input id="loop" type="checkbox" checked>반복</label><label class="toggle"><input id="tapEnabled" type="checkbox" checked>터치 판정</label><span id="savedHint" class="save-note" hidden>설정 자동 저장</span></div></details>
 <div class="author-credit">Made by 조승연</div>
-<dialog id="complexityDialog" class="complexity-dialog" aria-labelledby="complexityTitle"><header class="complexity-dialog-head"><h2 id="complexityTitle">악보 복잡도</h2><button id="closeComplexity" type="button" aria-label="복잡도 상세 닫기" autofocus>닫기</button></header><div class="complexity-summary"><span class="complexity-stars" id="dialogStars" aria-hidden="true"></span><strong id="complexityTotal"></strong><span id="complexityGrade"></span></div><dl id="complexityBreakdown" class="complexity-breakdown"></dl><p class="complexity-note">표시된 악보의 구조를 기준으로 산정한 추정값입니다. BPM, 카운팅 표시, 훈련 모드, 타격 정확도는 반영하지 않습니다. 실제 체감 난이도는 개인에 따라 달라질 수 있습니다.</p></dialog>
-</main><footer class="playback-dock" id="playbackDock" aria-label="고정 재생 컨트롤"><div class="dock-inner"><div class="dock-tempo"><label for="bpm" id="bpmText" class="tempo-value">50 BPM</label><input id="bpm" aria-label="템포 (BPM)" type="range" min="35" max="140" value="50" step="5"><button id="new" aria-label="새로운 악보 생성">↻ 새 악보</button></div><div class="dock-state"><div id="status" class="status" role="status" aria-live="off">준비 · 1마디 카운트인 후 연주</div><div class="pulse" id="pulse" aria-label="박자 표시"><span>1</span><span>2</span><span>3</span><span>4</span></div></div><button type="button" id="tapPad" class="tap-pad" hidden aria-label="리듬 타격 패드. 화면을 터치하거나 스페이스 키를 누르세요."><span aria-hidden="true">●</span><span id="tapPadLabel">타격 패드</span></button><div class="row actions"><button class="primary" id="practice"><span class="play-symbol" aria-hidden="true">▶</span>연습하기</button><button id="listen"><span class="play-symbol" aria-hidden="true">▶</span>리듬듣기</button><button id="stop" disabled><span class="play-symbol stop-symbol" aria-hidden="true">■</span>정지</button></div></div></footer>
+<dialog id="complexityDialog" class="complexity-dialog" aria-labelledby="complexityTitle"><header class="complexity-dialog-head"><h2 id="complexityTitle">난이도</h2><button id="closeComplexity" type="button" aria-label="난이도 상세 닫기" autofocus>닫기</button></header><div class="complexity-summary"><span class="complexity-stars" id="dialogStars" aria-hidden="true"></span><strong id="complexityTotal"></strong><span id="complexityGrade"></span></div><dl id="complexityBreakdown" class="complexity-breakdown"></dl><p class="complexity-note">표시된 악보의 구조를 기준으로 산정한 추정값입니다. BPM, 카운팅 표시, 훈련 모드, 타격 정확도는 반영하지 않습니다. 실제 체감 난이도는 개인에 따라 달라질 수 있습니다.</p></dialog>
+<dialog id="progressDialog" class="progress-dialog" aria-labelledby="progressTitle">
+  <header class="complexity-dialog-head"><h2 id="progressTitle">내 훈련 기록</h2><button id="closeProgress" type="button" aria-label="기록 상세 닫기" autofocus>닫기</button></header>
+  <div class="progress-account"><span id="accountState">게스트 · 기기 저장</span><button id="googleLogin" type="button">Google 로그인</button><button id="googleLogout" type="button" hidden>로그아웃</button><button id="importGuest" type="button" hidden>게스트 기록 가져오기</button><button id="retrySync" type="button" hidden>동기화 재시도</button></div>
+  <p id="syncDetail" role="status" hidden></p>
+  <section><h3 id="profileTitle">Lv. 1 · Beginner</h3><p id="profileXp">누적 0 XP</p><p id="levelGate"></p><div class="progress-stats"><div><strong id="profileRounds">0</strong><span>완료 횟수</span></div><div><strong id="profileMinutes">0분</strong><span>누적 훈련</span></div><div><strong id="profileDays">0일</strong><span>연습 일수</span></div></div></section>
+  <section><h3>오늘의 미션</h3><div id="dailyMissions" class="progress-list"></div></section>
+  <section><h3>음가별 숙련도</h3><div id="skillProgress" class="progress-list"></div><p>최근 서로 다른 악보의 타점 성공률 · 20개 타점/쉼표 및 3개 악보부터 평가 · 추가 타격은 종합 정확도에 별도 반영</p></section>
+  <section><h3>개인 기록</h3><p id="personalBest">아직 완료한 연습이 없습니다.</p><p id="sightBest"></p><p id="streakInfo"></p></section>
+  <p>완료한 터치 판정만 기록됩니다. 일일 악보 완료 미션은 정확도 50% 이상부터 인정합니다. 같은 리듬의 하루 경험치는 최고 달성 점수 기준이며 반복 횟수만으로 무한 증가하지 않습니다. 초견 보상은 듣기 전 힌트 없는 새 악보의 첫 완주에만 적용됩니다. 보상과 레벨은 개인 훈련용 지표입니다.</p>
+</dialog>
+</main><footer class="playback-dock" id="playbackDock" aria-label="고정 재생 컨트롤"><div class="dock-inner"><div class="dock-tempo"><label for="bpm" id="bpmText" class="tempo-value">80 BPM</label><input id="bpm" aria-label="템포 (BPM)" type="range" min="35" max="140" value="80" step="5"><button id="new" aria-label="새로운 악보 생성">↻ 새 악보</button></div><div class="dock-state"><div id="status" class="status" role="status" aria-live="off">준비 · 1마디 카운트인 후 연주</div><div class="pulse" id="pulse" aria-label="박자 표시"><span>1</span><span>2</span><span>3</span><span>4</span></div></div><button type="button" id="tapPad" class="tap-pad" hidden aria-label="리듬 타격 패드. 화면을 터치하거나 스페이스 키를 누르세요."><span aria-hidden="true">●</span><span id="tapPadLabel">타격 패드</span></button><div class="row actions"><button class="primary" id="practice"><span class="play-symbol" aria-hidden="true">▶</span>연습하기</button><button id="listen"><span class="play-symbol" aria-hidden="true">▶</span>리듬듣기</button><button id="stop" disabled><span class="play-symbol stop-symbol" aria-hidden="true">■</span>정지</button></div></div></footer>
 <!-- Noto Music glyph outlines (Copyright 2018 Google Inc.), SIL Open Font License 1.1.
 Full license: PREAMBLE
  .
@@ -347,10 +399,10 @@ let currentComplexity=null;
 function starMarkup(n){return '<span class="star-filled">'+'★'.repeat(n)+'</span><span class="star-empty">'+'☆'.repeat(5-n)+'</span>';}
 function updateComplexity(){
  currentComplexity=complexityRating(beats);
- const {score,stars,parts}=currentComplexity,grade=['매우 낮음','낮음','보통','높음','매우 높음'][stars-1];
+ const {score,stars,parts}=currentComplexity,grade=['매우 쉬움','쉬움','보통','어려움','매우 어려움'][stars-1];
  const markup=starMarkup(stars);
  $('complexityStars').innerHTML=markup;$('dialogStars').innerHTML=markup;
- $('complexityButton').setAttribute('aria-label','악보 복잡도 '+stars+'/5 · '+grade+' · 산정 내역 보기');
+ $('complexityButton').setAttribute('aria-label','난이도 '+stars+'/5 · '+grade+' · 산정 내역 보기');
  $('complexityTotal').textContent=score.toFixed(1)+' / 100';
  $('complexityGrade').textContent=grade;
  $('complexityBreakdown').innerHTML=parts.map(({name,max,points})=>'<div class="metric"><dt>'+name+'</dt><dd>'+points.toFixed(1)+' / '+max+'</dd><div class="complexity-track" aria-hidden="true"><div class="complexity-fill" style="width:'+(points/max*100)+'%"></div></div></div>').join('');
@@ -568,20 +620,21 @@ function assessPattern(p,taps,dt,start=0,unit=3){
  return {hit,miss,extra,expected,score,avg,tolMs:Math.round(tol*1000),matchedSlots:new Set(matches.keys()),extraSlots};
 }
 function resetAssessment(){
- lastResult=null;$('assessment').hidden=true;
+ lastResult=null;$('assessment').hidden=true;$('progressAward').hidden=true;
 }
-function showAssessment(r,round,firstSight){
+function showAssessment(r,round,firstSight,reward){
  lastResult=r;
  $('assessment').hidden=false;
  $('assessTitle').textContent=firstSight?'초견 첫 시도':('타격 결과'+(round>1?' · '+round+'회차':''));
  $('assessScore').textContent=r.score.toFixed(1)+'%';
  $('hitCount').textContent=r.hit+'/'+r.expected;$('missCount').textContent=String(r.miss);$('extraCount').textContent=String(r.extra);
  $('timingError').textContent=r.avg===null?'–':r.avg+'ms';
+ $('progressAward').hidden=!reward;if(reward){$('earnedXp').textContent='+'+reward.xp+' XP';$('earnedNote').textContent=reward.note;}
  $('assessDesc').textContent=(r.miss===0&&r.extra===0?'정확 · ':r.hit===0&&r.extra===0?'터치 입력 없음 · ':'다시 연습 · ')+'허용 ±'+r.tolMs+'ms · 녹색 정확 / 빨강 누락 / 주황 추가';
  draw();
 }
 function beginAssessment(firstSight,start,dt,loop){
- assessmentRun={start,dt,unit:judgementStep(),duration:pattern.length*dt,loop,round:0,taps:new Map(),firstSight,pattern:pattern.slice()};
+ assessmentRun={start,dt,unit:judgementStep(),duration:pattern.length*dt,loop,round:0,taps:new Map(),firstSight,pattern:pattern.slice(),owner:progressOwner,bpm:Number($('bpm').value),bars:beats.length/4,stars:currentComplexity.stars,mode:trainingMode,signature:patternSignature(beats),notation:beats.map(b=>b.map(t=>({...t}))),roundIdPrefix:[]};
  const pad=$('tapPad');pad.hidden=false;pad.disabled=false;pad.classList.add('waiting');$('tapPadLabel').textContent='카운트인 후 타격';
 }
 function captureTap(perf){
@@ -603,7 +656,7 @@ function finalizeRounds(now,force=false){
  const grace=force?0:.045;
  while(now>=a.start+(a.round+1)*a.duration+grace&& (a.loop||a.round===0)){
  const round=a.round++,r=assessPattern(a.pattern,a.taps.get(round)||[],a.dt,a.start+round*a.duration,a.unit);
- a.taps.delete(round);showAssessment(r,round+1,a.firstSight&&round===0);
+ a.taps.delete(round);const reward=recordCompletedRound(r,a,round+1);showAssessment(r,round+1,a.firstSight&&round===0,reward);
  }
 }
 function endAssessment(){
@@ -651,12 +704,12 @@ function animate(){
 }
 async function start(mode){
  if(starting)return;stop();const token=++generation;starting=true;
- $('practice').disabled=true;$('listen').disabled=true;$('stop').disabled=false;$('complexityButton').disabled=true;$('status').textContent='오디오 준비 중';
+ $('practice').disabled=true;$('listen').disabled=true;$('stop').disabled=false;$('complexityButton').disabled=true;$('progressOverview').disabled=true;$('openProgress').disabled=true;$('status').textContent='오디오 준비 중';
  try{
  if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('AudioContext unavailable');ctx=new AC();}
  await ctx.resume();if(mode)await loadVoices();if(token!==generation)return;
  const scored=!mode&&$('tapEnabled').checked,dt=60/(+$('bpm').value)/BEAT;
- const firstSight=scoreFresh&&trainingMode==='sight'&&scored&&$('clicks').value==='4';
+ const firstSight=scoreFresh&&trainingMode==='sight'&&scored&&$('clicks').value==='4'&&!$('counts').checked&&!$('cursor').checked&&!$('loop').checked&&!mode;
  scoreFresh=false;if(!mode)resetAssessment();draw();answerMode=mode;running=true;step=-BAR;nextTime=ctx.currentTime+.16;events=[];
  runConfig={scored,dt,loop:$('loop').checked};
  if(scored){
@@ -678,9 +731,270 @@ function stop(manual=true){
  document.querySelectorAll('.pulse span').forEach(s=>s.classList.remove('on'));
  document.querySelectorAll('[id^=pos]').forEach(s=>s.setAttribute('opacity','0'));
  for(const id of ['bpm','loop','clicks','counts','cursor','tapEnabled'])$(id).disabled=false;
- $('practice').disabled=false;$('listen').disabled=false;$('stop').disabled=true;$('complexityButton').disabled=false;
+ $('practice').disabled=false;$('listen').disabled=false;$('stop').disabled=true;$('complexityButton').disabled=false;$('progressOverview').disabled=false;$('openProgress').disabled=false;
  $('status').textContent='준비 · 1마디 카운트인 후 연주';paintMode();
 }
+/* Personal training journal. All rewards are derived from immutable completed-round records.
+   The ledger is private practice data, not a server-verified competitive score. */
+const PROGRESS_PREFIX='rhythm-progress-v1:';
+const GUEST_OWNER='guest';
+const SKILLS=['4분음표','8분음표','16분음표','3연음','6연음','쉼표 읽기'];
+const SKILL_DUR=[12,6,3,4,2];
+const PROGRESS_TIERS=['Beginner','Reader','Advanced','Expert','Master'];
+const MISSION_SPEC=[{label:'서로 다른 악보 5개 완료',target:5,bonus:10},{label:'정확도 95% 이상 3회',target:3,bonus:15},{label:'초견 90% 이상 1회',target:1,bonus:20}];
+const GATE_LABELS=['4분·8분 타점 숙련도 85%','16분·쉼표 숙련도 85%','별 3개 이상 악보 3종을 90% 이상','3연음·6연음 숙련도 85% 및 초견 성공 3종'];
+const KST_OFFSET=9*3600000;
+function progressDay(t=Date.now()){return new Date(t+KST_OFFSET).toISOString().slice(0,10);}
+function newRoundId(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');}
+function validRound(e){
+ const int=(x,min,max)=>Number.isInteger(x)&&x>=min&&x<=max;
+ if(!e||typeof e!=='object'||typeof e.id!=='string'||!/^[a-f0-9]{32}$/.test(e.id)||!int(e.at,1577836800000,4102444800000)||
+ !['basic','reading','sight','custom'].includes(e.mode)||typeof e.sight!=='boolean'||(e.sight&&e.mode!=='sight')||
+ !int(e.bpm,35,140)||e.bpm%5!==0||![1,2,4].includes(e.bars)||!int(e.stars,1,5)||
+ !int(e.score,0,1000)||!int(e.hit,0,96)||!int(e.extra,0,10000)||!int(e.expected,1,96)||e.hit>e.expected||e.hit+e.extra<1||
+ e.score!==Math.round(2000*e.hit/(e.expected+e.hit+e.extra))||!int(e.seconds,1,120)||
+ typeof e.p!=='string'||e.p.length>220||!/^([2346c][01])+(\.([2346c][01])+)*$/.test(e.p)||
+ !Array.isArray(e.skills)||e.skills.length!==12)return false;
+ let hits=0,expected=0,rests=0;
+ for(let i=0;i<12;i+=2){if(!int(e.skills[i],0,96)||!int(e.skills[i+1],0,96)||e.skills[i]>e.skills[i+1])return false;if(i<10){hits+=e.skills[i];expected+=e.skills[i+1];}else rests=e.skills[i+1];}
+ return hits===e.hit&&expected===e.expected&&rests+expected<=96&&e.p.split('.').length===e.bars*4;
+}
+function mergeRounds(...lists){
+ const map=new Map();
+ for(const list of lists)for(const e of list||[])if(validRound(e)&&!map.has(e.id))map.set(e.id,e);
+ return Array.from(map.values()).sort((a,b)=>a.at-b.at||a.id.localeCompare(b.id));
+}
+function roundXp(e){
+ if(e.score<500)return 0;
+ const base=8+4*e.stars;
+ const multiplier=e.mode==='reading'?1.20:1;
+ return Math.round(base*(e.score/1000)*multiplier)+(e.sight&&e.score>=900?12:0);
+}
+function skillSummary(maps){
+ return maps.map(m=>{
+  const recent=Array.from(m.values()).slice(-20);
+  const hits=recent.reduce((n,a)=>n+a[0],0),expected=recent.reduce((n,a)=>n+a[1],0);
+  return {hits,expected,patterns:recent.length,qualified:expected>=20&&recent.length>=3,rate:expected?Math.round(100*hits/expected):0};
+ });
+}
+function xpNeed(level){return 100+25*(level-1);}
+function deriveProgress(records,now=Date.now()){
+ const rounds=mergeRounds(records),days=new Map(),rewardByPattern=new Map(),skills=SKILLS.map(()=>new Map()),gates=[false,false,false,false],mixed=new Set(),sights=new Set();
+ let xp=0,seconds=0,maxAcc=null,maxSight=null,uniqueSightCount=0,streak=0;
+ const today=progressDay(now);
+ for(const e of rounds){
+  const day=progressDay(e.at),key=day+'|'+e.p, old=rewardByPattern.get(key)||0,offer=roundXp(e);
+  if(offer>old){xp+=offer-old;rewardByPattern.set(key,offer);}
+  let d=days.get(day);if(!d){d={patterns:new Set(),high:0,sight:0,bonuses:[false,false,false]};days.set(day,d);}
+  if(e.score>=500)d.patterns.add(e.p);if(e.score>=950)d.high++;
+  if(e.sight&&e.score>=900){d.sight++;sights.add(e.p);uniqueSightCount++;}
+  for(const [i,v] of [d.patterns.size,d.high,d.sight].entries())if(v>=MISSION_SPEC[i].target&&!d.bonuses[i]){d.bonuses[i]=true;xp+=MISSION_SPEC[i].bonus;}
+  seconds+=e.seconds;
+  if(!maxAcc||e.score>maxAcc.score||(e.score===maxAcc.score&&e.bpm>maxAcc.bpm))maxAcc=e;
+  if(e.sight&&(!maxSight||e.score>maxSight.score||(e.score===maxSight.score&&e.bpm>maxSight.bpm)))maxSight=e;
+  for(let i=0;i<SKILLS.length;i++){
+   const n=e.skills[i*2+1];if(!n)continue;
+   const m=skills[i];m.delete(e.p);m.set(e.p,[e.skills[i*2],n]);
+   if(m.size>20)m.delete(m.keys().next().value);
+  }
+  if(e.stars>=3&&e.score>=900)mixed.add(e.p);
+  const rates=skillSummary(skills),has=i=>rates[i].qualified&&rates[i].rate>=85;
+  gates[0] ||= has(0)&&has(1);
+  gates[1] ||= has(2)&&has(5);
+  gates[2] ||= mixed.size>=3;
+  gates[3] ||= has(3)&&has(4)&&sights.size>=3;
+ }
+ let level=1,remaining=xp,gate=-1;
+ while(level<50&&remaining>=xpNeed(level)){
+  if(level%10===0&&!gates[level/10-1]){gate=level/10-1;break;}
+  remaining-=xpNeed(level);level++;
+ }
+ const current=days.get(today),daily=[current?.patterns.size||0,current?.high||0,current?.sight||0];
+ let dayOffset=days.has(today)?0:1;
+ while(days.has(progressDay(now-dayOffset*86400000))){streak++;dayOffset++;}
+ return {xp,level,remaining,need:xpNeed(level),gate,tier:PROGRESS_TIERS[Math.floor((level-1)/10)],rounds:rounds.length,seconds,days:days.size,streak,
+ daily,done:daily.filter((v,i)=>v>=MISSION_SPEC[i].target).length,skills:skillSummary(skills),maxAcc,maxSight,uniqueSightCount};
+}
+let progressOwner=GUEST_OWNER,progressRecords=[],progressSummary=null,progressStorageOK=true;
+let cloudStatus='',cloudReady=false,cloudSession=null,cloudAuth=null,cloudFS=null,cloudAuthAPI=null;
+let authBusy=false;
+function readJournal(owner){try{
+ const raw=localStorage.getItem(PROGRESS_PREFIX+owner);
+ if(!raw)return [];
+ const list=JSON.parse(raw);if(!Array.isArray(list))throw Error('invalid journal');
+ return mergeRounds(list);
+ }catch{progressStorageOK=false;return [];}}
+function writeJournal(owner,list){try{localStorage.setItem(PROGRESS_PREFIX+owner,JSON.stringify(list));return true;}catch{progressStorageOK=false;return false;}}
+function patternSignature(bs){return bs.map(b=>b.map(t=>t.d.toString(16)+(t.hit?'1':'0')).join('')).join('.');}
+function roundSkills(bs,r){
+ const a=Array(12).fill(0);
+ bs.forEach((b,i)=>b.forEach(t=>{
+  const pos=i*BEAT+t.offset,s=t.hit?SKILL_DUR.indexOf(t.d):5;
+  if(s<0)return;
+  a[s*2+1]++;
+  if(t.hit?r.matchedSlots.has(pos):![...r.extraSlots].some(k=>k>=pos&&k<pos+t.d))a[s*2]++;
+ }));
+ return a;
+}
+function recordCompletedRound(r,a,round){
+ if(r.hit+r.extra===0)return {xp:0,note:'터치 입력 없음 · 기록 제외'};
+ const event={id:a.roundIdPrefix[round-1]||(a.roundIdPrefix[round-1]=newRoundId()),at:Date.now(),p:a.signature,bpm:a.bpm,bars:a.bars,stars:a.stars,mode:a.mode,
+ sight:a.firstSight&&round===1,score:Math.round(r.score*10),hit:r.hit,expected:r.expected,extra:r.extra,seconds:Math.max(1,Math.round(a.duration)),skills:roundSkills(a.notation,r)};
+ if(!validRound(event))return {xp:0,note:'기록 조건을 충족하지 않음'};
+ // Never attribute a take to a different user if auth changed partway through.
+ if(a.owner!==progressOwner)return {xp:0,note:'계정이 변경되어 기록 제외'};
+ const before=mergeRounds(progressRecords,readJournal(progressOwner));
+ const old=deriveProgress(before),next=mergeRounds(before,[event]);
+ if(next.length===before.length)return {xp:0,note:'이미 기록된 연주'};
+ progressRecords=next;const saved=writeJournal(progressOwner,next);
+ const result=renderProgress(),xp=Math.max(0,result.xp-old.xp);
+ if(cloudSession)queueCloudSync();
+ return {xp,note:(!saved?'기기 저장 실패 · ':'')+(result.level>old.level?'레벨 상승!':xp>0?(event.sight&&r.score>=90?'초견 보상 포함':'훈련 기록 반영'):'반복 연습 · 추가 XP 없음')};
+}
+function pctText(score){return (score/10).toFixed(1)+'%';}
+function formatRecord(e){const mode={basic:'기초',reading:'독보',sight:'초견',custom:'사용자 설정'}[e.mode];return pctText(e.score)+' · '+e.bpm+' BPM · 별 '+e.stars+' · '+e.bars+'마디 · '+mode;}
+function progressItem(label,value,total,done=false){
+ return '<div class="progress-item'+(done?' done':'')+'"><span>'+label+'</span><small>'+value+'</small><span class="progress-track"><span style="width:'+Math.max(0,Math.min(100,total))+'%"></span></span></div>';
+}
+function renderProgress(){
+ const s=progressSummary=deriveProgress(progressRecords);
+ $('progressLevel').textContent='Lv. '+s.level;
+ $('progressXp').textContent=s.level===50?'MAX · '+s.xp+' XP':s.remaining+' / '+s.need+' XP';
+ $('progressFill').style.width=(s.level===50?100:Math.min(100,s.remaining/s.need*100))+'%';
+ $('progressDaily').textContent='오늘 '+s.done+'/3';
+ $('profileTitle').textContent='Lv. '+s.level+' · '+s.tier;
+ $('profileXp').textContent='누적 '+s.xp.toLocaleString()+' XP';
+ $('levelGate').textContent=s.gate>=0?'다음 단계 조건: '+GATE_LABELS[s.gate]+' (누적 XP 유지)':'';
+ $('profileRounds').textContent=s.rounds.toLocaleString();
+ $('profileMinutes').textContent=s.seconds<60?s.seconds+'초':Math.floor(s.seconds/60).toLocaleString()+'분';
+ $('profileDays').textContent=s.days+'일';
+ $('dailyMissions').innerHTML=MISSION_SPEC.map((m,i)=>progressItem(m.label,Math.min(m.target,s.daily[i])+'/'+m.target+' · +'+m.bonus+' XP',100*s.daily[i]/m.target,s.daily[i]>=m.target)).join('');
+ $('skillProgress').innerHTML=s.skills.map((a,i)=>progressItem(SKILLS[i],a.expected?(a.qualified?a.rate+'%':'측정 중 · '+a.expected+'개 / '+a.patterns+'종'):'기록 없음',a.qualified?a.rate:0,a.qualified&&a.rate>=85)).join('');
+ $('personalBest').textContent=s.maxAcc?'최고 정확도: '+formatRecord(s.maxAcc):'아직 완료한 연습이 없습니다.';
+ $('sightBest').textContent=s.maxSight?'초견 최고: '+formatRecord(s.maxSight):'초견 기록 없음';
+ $('streakInfo').textContent='연속 연습 '+s.streak+'일 · 초견 90% 이상 '+s.uniqueSightCount+'회';
+ renderAccount();return s;
+}
+function renderAccount(){
+ const connected=progressOwner!==GUEST_OWNER;
+ $('accountState').textContent=connected?'Google 계정 · '+(cloudStatus||'동기화 준비'):'게스트 · '+(progressStorageOK?'기기 저장':'저장 불가');
+ $('googleLogin').hidden=connected;$('googleLogin').disabled=!cloudReady||authBusy;
+ $('googleLogout').hidden=!connected;$('googleLogout').disabled=authBusy;
+ const guestCount=connected?readJournal(GUEST_OWNER).length:0;
+ $('importGuest').hidden=!connected||guestCount===0;$('importGuest').textContent='게스트 기록 가져오기 ('+guestCount+')';
+ $('retrySync').hidden=!connected||!cloudSession||!cloudSession.failed;
+ const detail=cloudStatus&&!connected?cloudStatus:!FIREBASE_CONFIG?'Google 로그인은 Firebase 프로젝트 연결 후 활성화됩니다. 게스트 훈련 기록은 이 기기에 저장됩니다.':!progressStorageOK?'기기 저장에 실패했습니다. 브라우저 저장 공간을 확인해 주세요.':connected?cloudStatus:'로그인하면 다른 기기에서 기록을 불러올 수 있습니다.';
+ $('syncDetail').textContent=detail||'';$('syncDetail').hidden=!detail;
+}
+/* Optional Firebase web configuration: fill in the project's public web config only.
+   No admin keys, service-account credentials, analytics, or third-party SDK for guests. */
+const FIREBASE_CONFIG={"apiKey":"AIzaSyBRM16uN1A8lSOvwoUpjTAgYOoYhbOAThQ","authDomain":"rhythm-counting-training.firebaseapp.com","projectId":"rhythm-counting-training","storageBucket":"rhythm-counting-training.firebasestorage.app","messagingSenderId":"260576733317","appId":"1:260576733317:web:8089cf346eebd868e021ec"};
+const FIREBASE_SDK='https://www.gstatic.com/firebasejs/13.5.1/';
+function sessionCurrent(s){return cloudSession===s&&progressOwner===s.uid;}
+function activateOwner(owner){
+ if(progressOwner===owner)return;
+ // Preserve account separation; incomplete rounds must not migrate between users.
+ stop(false);resetAssessment();scoreFresh=false;
+ progressOwner=owner;progressStorageOK=true;progressRecords=readJournal(owner);renderProgress();
+}
+function disconnectCloudSession(){if(cloudSession?.unsub)cloudSession.unsub();cloudSession=null;}
+function attachCloudSession(uid){
+ disconnectCloudSession();
+ const s={uid,known:new Set(),ready:false,writing:false,failed:false,unsub:null};
+ cloudSession=s;cloudStatus='기록 불러오는 중';activateOwner(uid);
+ const col=cloudFS.collection(cloudAuth.db,'users',uid,'rhythmRounds');
+ s.col=col;
+ s.unsub=cloudFS.onSnapshot(col,{includeMetadataChanges:true},snapshot=>{
+  if(!sessionCurrent(s))return;
+  const incoming=[];
+  for(const doc of snapshot.docs){const e=doc.data();if(e.id===doc.id&&validRound(e)){incoming.push(e);if(!doc.metadata.hasPendingWrites)s.known.add(e.id);}}
+  const merged=mergeRounds(incoming,progressRecords,readJournal(uid));
+  if(JSON.stringify(merged)!==JSON.stringify(progressRecords)){progressRecords=merged;writeJournal(uid,merged);}
+  if(!snapshot.metadata.fromCache){s.ready=true;s.failed=false;}
+  cloudStatus=s.ready?'동기화 확인 중':'연결 대기 · 기기 기록 사용';renderProgress();
+  queueCloudSync();
+ },()=>{if(sessionCurrent(s)){s.ready=false;s.failed=true;cloudStatus='기기 기록 유지 · 연결 확인 필요';renderAccount();}});
+}
+async function queueCloudSync(){
+ const s=cloudSession;if(!s||!sessionCurrent(s)||!s.ready||s.writing||s.failed)return;
+ const pending=progressRecords.filter(e=>!s.known.has(e.id));
+ if(!pending.length){cloudStatus='클라우드 동기화 완료';renderAccount();return;}
+ s.writing=true;cloudStatus='저장 대기 '+pending.length+'건';renderAccount();
+ try{
+  // Firestore batch retries are idempotent: one immutable document per completed attempt.
+  const portion=pending.slice(0,100),batch=cloudFS.writeBatch(cloudAuth.db);
+  for(const e of portion)batch.set(cloudFS.doc(s.col,e.id),e);
+  await batch.commit();
+  if(!sessionCurrent(s))return;
+  for(const e of portion)s.known.add(e.id);
+ }catch{if(sessionCurrent(s)){s.failed=true;cloudStatus='클라우드 저장 실패 · 기기 기록 유지';renderAccount();}}
+ finally{
+  s.writing=false;if(sessionCurrent(s)&&!s.failed)queueCloudSync();
+ }
+}
+async function initCloud(){
+ if(!FIREBASE_CONFIG)return;
+ // The standalone offline HTML remains fully usable without contacting Firebase.
+ if(typeof location==='undefined'||location.protocol==='file:'){cloudStatus='Google 로그인은 온라인 웹앱에서 이용할 수 있습니다. 게스트 기록은 이 기기에 저장됩니다.';renderAccount();return;}
+ try{
+  cloudStatus='Google 로그인 준비 중';renderAccount();
+  const [app,auth,fs]=await Promise.all([import(FIREBASE_SDK+'firebase-app.js'),import(FIREBASE_SDK+'firebase-auth.js'),import(FIREBASE_SDK+'firebase-firestore.js')]);
+  const firebaseApp=app.initializeApp(FIREBASE_CONFIG);
+  cloudAuth={auth:auth.getAuth(firebaseApp),db:fs.getFirestore(firebaseApp)};
+  cloudFS=fs;cloudAuthAPI=auth;
+  auth.onAuthStateChanged(cloudAuth.auth,user=>{
+   authBusy=false;
+   if(user){cloudStatus='기록 불러오는 중';attachCloudSession(user.uid);}
+   else{disconnectCloudSession();cloudStatus='';activateOwner(GUEST_OWNER);}
+   cloudReady=true;renderAccount();
+  },()=>{cloudStatus='로그인 상태 확인 실패 · 게스트 사용 가능';authBusy=false;cloudReady=false;renderAccount();});
+ }catch{cloudStatus='Google 연결을 시작하지 못했습니다. 게스트 기록은 유지됩니다.';cloudReady=false;renderAccount();}
+}
+async function loginGoogle(){
+ if(!cloudReady||authBusy||!cloudAuth||running||starting)return;
+ authBusy=true;cloudStatus='Google 로그인 진행 중';renderAccount();
+ try{await cloudAuthAPI.signInWithPopup(cloudAuth.auth,new cloudAuthAPI.GoogleAuthProvider());}
+ catch(e){cloudStatus=e?.code==='auth/popup-closed-by-user'?'로그인이 취소되었습니다.':e?.code==='auth/popup-blocked'?'팝업이 차단되었습니다. 브라우저에서 팝업을 허용해 주세요.':'로그인 실패 · Firebase 설정 또는 연결을 확인해 주세요.';}
+ finally{authBusy=false;renderAccount();}
+}
+async function logoutGoogle(){
+ if(!cloudAuth||authBusy)return;
+ authBusy=true;renderAccount();
+ try{await cloudAuthAPI.signOut(cloudAuth.auth);}
+ catch{cloudStatus='로그아웃 실패 · 다시 시도해 주세요.';}
+ finally{authBusy=false;renderAccount();}
+}
+function importGuestJournal(){
+ if(progressOwner===GUEST_OWNER||!cloudSession)return;
+ const guest=readJournal(GUEST_OWNER);if(!guest.length)return;
+ // Explicit import: prevent automatically attributing a shared-device guest's activity.
+ const next=mergeRounds(progressRecords,readJournal(progressOwner),guest);
+ if(!writeJournal(progressOwner,next)){renderAccount();return;}
+ progressRecords=next;
+ // Remove guest copy only after the new account copy has been saved locally.
+ try{localStorage.removeItem(PROGRESS_PREFIX+GUEST_OWNER);}catch{progressStorageOK=false;}
+ renderProgress();queueCloudSync();
+}
+function setupProgress(){
+ progressStorageOK=true;progressRecords=readJournal(GUEST_OWNER);renderProgress();
+ function open(){if(!running&&!starting){renderProgress();$('progressDialog').showModal();}}
+ $('progressOverview').onclick=open;$('openProgress').onclick=open;
+ $('closeProgress').onclick=()=>$('progressDialog').close();
+ $('googleLogin').onclick=loginGoogle;$('googleLogout').onclick=logoutGoogle;$('importGuest').onclick=importGuestJournal;
+ $('retrySync').onclick=()=>{if(cloudSession)attachCloudSession(cloudSession.uid);};
+ window.addEventListener('storage',e=>{
+  if(e.key!==PROGRESS_PREFIX+progressOwner)return;
+  const disk=readJournal(progressOwner),next=mergeRounds(progressRecords,disk);
+  if(next.length!==progressRecords.length){progressRecords=next;renderProgress();queueCloudSync();}
+  if(next.length!==disk.length)writeJournal(progressOwner,next);
+ });
+ window.addEventListener('online',()=>{if(cloudSession?.failed)attachCloudSession(cloudSession.uid);else queueCloudSync();});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderProgress();});
+ // Refresh daily progress at KST midnight even if the app remains open.
+ setInterval(()=>{if(!running&&!starting)renderProgress();},60000);
+ initCloud();
+}
+
 function setup(){
  restoreSettings();
  $('bpmText').textContent=$('bpm').value+' BPM';
@@ -702,6 +1016,7 @@ function setup(){
  make();paintMode();
 }
 setup();
+setupProgress();
 
 // Match the reserved scroll space to the actual dock height, including mobile safe area.
 const dock=$('playbackDock');
