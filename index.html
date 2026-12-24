@@ -236,6 +236,12 @@ button.primary:disabled{background:var(--disabled-bg);color:var(--disabled-ink);
 .assess-stats div,.progress-stats div{background:var(--surface-raised);padding:9px 4px;border-radius:var(--radius-s);text-align:center;min-width:0}
 .assess-stats strong,.progress-stats strong{display:block;font-size:17px;line-height:1.25;font-weight:750;overflow-wrap:anywhere}
 .assess-stats span,.progress-stats span{font-size:11px;color:var(--muted)}
+.rest-assess{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;margin-top:8px;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--surface-raised);min-width:0}
+.rest-assess-label{display:grid;gap:2px;min-width:0;font-size:13px;font-weight:700}
+.rest-assess-label small{font-size:11px;font-weight:500;color:var(--muted);overflow-wrap:anywhere}
+.rest-assess-value{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--accent)}
+.rest-assess-value[data-state="clean"]{color:#a8f1d7}.rest-assess-value[data-state="error"]{color:#ffadb6}.rest-assess-value[data-state="none"]{color:var(--muted);font-size:15px}
+.sight-summary .rest-assess-value[data-state]{color:var(--text)}
 .assess-desc,.assess-guide{font-size:12px;line-height:1.5;margin-top:8px}
 .assess-guide{color:var(--accent)}
 .assessment.sight-summary .assess-score{color:var(--text)}
@@ -348,7 +354,7 @@ dialog::backdrop{background:#03080ed9}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
-</style></head><body><main><div class="topbar"><header class="app-header"><h1>Rhythm Counting Training</h1><span class="version">v3.6.3</span></header>
+</style></head><body><main><div class="topbar"><header class="app-header"><h1>Rhythm Counting Training</h1><span class="version">v3.6.4</span></header>
 <div class="progress-bar" aria-label="나의 훈련 기록">
   <button id="progressOverview" class="progress-overview" type="button" aria-haspopup="dialog" aria-controls="progressDialog">
     <span id="progressLevel" class="progress-level">Lv. 1</span>
@@ -359,7 +365,7 @@ dialog::backdrop{background:#03080ed9}
 </div></div>
 
 <div class="workspace-grid"><div class="training-workspace"><div class="mode-area"><div class="training-modes" role="group" aria-label="훈련 모드"><button type="button" id="modeBasic" aria-label="기초, 카운팅과 위치 표시" aria-pressed="true">기초<small aria-hidden="true">카운팅 + 위치</small></button><button type="button" id="modeReading" aria-label="독보, 위치만 표시" aria-pressed="false">독보<small aria-hidden="true">위치만 표시</small></button><button type="button" id="modeSight" aria-label="초견, 힌트 없이 첫 시도" aria-pressed="false">초견<small aria-hidden="true">힌트 없이</small></button></div><p id="modeDesc" class="mode-desc" aria-live="polite"></p><div class="quickstart"><span>처음이라면 4분음표·60 BPM</span><div class="quickstart-actions"><button type="button" id="easyStart" title="4분음표 1마디, 60 BPM, 쉼표 없음으로 설정">쉬운 시작</button><button type="button" id="helpButton" aria-haspopup="dialog" aria-controls="usageDialog">사용법</button></div></div></div>
-<section class="panel score-panel"><div class="row between score-head"><h2>리듬 악보</h2><button class="complexity-trigger" id="complexityButton" type="button" aria-haspopup="dialog" aria-controls="complexityDialog" aria-label="난이도 계산 중"><span class="complexity-label">난이도</span><span class="complexity-stars" id="complexityStars" aria-hidden="true"><span class="star-empty">☆☆☆☆☆</span></span></button></div><div id="score" class="score" role="group" aria-label="리듬 악보"></div><p id="modeInfo" class="small"><span id="scoreMetrics"></span><span id="tripletCount" hidden>구음 3연음: 1 e a</span><span id="sextupletCount" hidden>구음 6연음: 1 e a n e a</span></p><div class="assessment" id="assessment" hidden aria-live="polite"><div class="assess-head"><span id="assessTitle">타격 결과</span><span id="assessScore" class="assess-score"></span></div><progress id="assessMeter" class="assess-meter" max="100" value="0" aria-label="타격 정확도"></progress><div class="assess-stats"><div><strong id="hitCount">–</strong><span>정확</span></div><div><strong id="missCount">–</strong><span>누락</span></div><div><strong id="extraCount">–</strong><span>추가</span></div><div><strong id="timingError">–</strong><span>평균 오차</span></div></div><p id="assessDesc" class="assess-desc"></p><div id="reviewLegend" class="review-legend"><span><b class="review-ok">●</b> 정확</span><span><b class="review-good">◆</b> 허용 오차</span><span><b class="review-error">○</b> 누락</span><span><b class="review-error">‹</b> 빠름</span><span><b class="review-error">›</b> 늦음</span><span><b class="review-error">×</b> 추가</span></div><details id="reviewDetails" class="review-details" hidden><summary id="reviewSummary">타격 상세</summary><ul id="reviewList" class="review-list"></ul></details><p id="assessGuide" class="assess-guide"></p><div id="progressAward" class="progress-award" hidden><strong id="earnedXp"></strong><span id="earnedNote"></span></div></div></section></div>
+<section class="panel score-panel"><div class="row between score-head"><h2>리듬 악보</h2><button class="complexity-trigger" id="complexityButton" type="button" aria-haspopup="dialog" aria-controls="complexityDialog" aria-label="난이도 계산 중"><span class="complexity-label">난이도</span><span class="complexity-stars" id="complexityStars" aria-hidden="true"><span class="star-empty">☆☆☆☆☆</span></span></button></div><div id="score" class="score" role="group" aria-label="리듬 악보"></div><p id="modeInfo" class="small"><span id="scoreMetrics"></span><span id="tripletCount" hidden>구음 3연음: 1 e a</span><span id="sextupletCount" hidden>구음 6연음: 1 e a n e a</span></p><div class="assessment" id="assessment" hidden aria-live="polite"><div class="assess-head"><span id="assessTitle">타격 결과</span><span id="assessScore" class="assess-score"></span></div><progress id="assessMeter" class="assess-meter" max="100" value="0" aria-label="타격 정확도"></progress><div class="assess-stats"><div><strong id="hitCount">–</strong><span>정확</span></div><div><strong id="missCount">–</strong><span>누락</span></div><div><strong id="extraCount">–</strong><span>추가</span></div><div><strong id="timingError">–</strong><span>평균 오차</span></div></div><div id="restAssessment" class="rest-assess"><div class="rest-assess-label"><span>쉼표 준수율</span><small id="restAssessDetail">–</small></div><strong id="restAssessValue" class="rest-assess-value" data-state="none">–</strong></div><p id="assessDesc" class="assess-desc"></p><div id="reviewLegend" class="review-legend"><span><b class="review-ok">●</b> 정확</span><span><b class="review-good">◆</b> 허용 오차</span><span><b class="review-error">○</b> 누락</span><span><b class="review-error">‹</b> 빠름</span><span><b class="review-error">›</b> 늦음</span><span><b class="review-error">×</b> 추가</span><span id="restReviewLegend" hidden><b class="review-error">□</b> 쉼표 오타</span></div><details id="reviewDetails" class="review-details" hidden><summary id="reviewSummary">타격 상세</summary><ul id="reviewList" class="review-list"></ul></details><p id="assessGuide" class="assess-guide"></p><div id="progressAward" class="progress-award" hidden><strong id="earnedXp"></strong><span id="earnedNote"></span></div></div></section></div>
 <details class="panel settings-panel" open><summary><h2>훈련 설정</h2><span class="settings-summary" id="settingsSummary"></span><span class="settings-chevron" aria-hidden="true">⌄</span></summary><div class="settings"><label class="field field-combo">음표 조합<select id="division"><optgroup label="단일 음가"><option value="4">4분음표</option><option value="2">8분음표</option><option value="1">16분음표</option><option value="3">3연음</option><option value="6">6연음</option></optgroup><optgroup label="정규 혼합"><option value="4,2">4분 + 8분</option><option value="4,1">4분 + 16분</option><option value="2,1">8분 + 16분</option><option value="4,2,1" selected>4분 + 8분 + 16분</option></optgroup><optgroup label="연음 포함 혼합"><option value="3,6">3연음 + 6연음</option><option value="2,3">8분 + 3연음</option><option value="1,6">16분 + 6연음</option></optgroup><option value="4,2,1,3,6">전체 혼합 (5종)</option></select></label><label class="field">리듬 난이도<select id="level"><option value="anchor">1 · 정박 / 엇박</option><option value="single">2 · 한 박에 한 타</option><option value="pair">3 · 한 박에 두 타</option><option value="mix" selected>4 · 자유 조합 / 쉼표</option></select></label><label class="field">악보 길이<select id="bars"><option value="1">1마디</option><option value="2" selected>2마디</option><option value="4">4마디</option></select></label><label class="field">메트로놈 클릭<select id="clicks"><option value="4" selected>4분음표</option><option value="2">8분음표</option><option value="1">16분음표</option><option value="3">3연음 클릭</option><option value="6">6연음 클릭</option><option value="auto">자동 · 음가에 맞춤</option></select></label><label class="field">쉼표 비율<select id="restRate"><option value="0">0% · 음표만</option><option value="10">10% · 아주 적게</option><option value="15" selected>15% · 기본 권장</option><option value="25">25% · 보통</option><option value="35">35% · 많게</option><option value="50">50% · 집중 훈련</option></select><span id="restHint" class="small">음표/쉼표 개수 기준</span></label><label class="field field-focus">집중 패턴<select id="focus"><option value="all">전체 리듬</option><option value="offbeat">엇박 · n</option><option value="sixteenth">16분 사이박 · e/a</option><option value="tuplet">연음의 사이박</option><option value="rests" selected>쉼표 읽기</option></select></label></div><div class="training-toggles"><label class="toggle"><input id="counts" type="checkbox" checked>카운팅 표시</label><label class="toggle"><input id="cursor" type="checkbox" checked>현재 위치 표시</label><label class="toggle"><input id="loop" type="checkbox" checked>반복 재생</label><label class="toggle"><input id="tapEnabled" type="checkbox" checked>터치 판정</label><span id="savedHint" class="save-note" hidden>설정 자동 저장</span></div></details></div>
 <div class="author-credit">Made by 조승연</div>
 <dialog id="complexityDialog" class="complexity-dialog" aria-labelledby="complexityTitle"><header class="complexity-dialog-head"><h2 id="complexityTitle">난이도</h2><button id="closeComplexity" type="button" aria-label="난이도 상세 닫기" autofocus>닫기</button></header><div class="complexity-summary"><span class="complexity-stars" id="dialogStars" aria-hidden="true"></span><strong id="complexityTotal"></strong><span id="complexityGrade"></span></div><dl id="complexityBreakdown" class="complexity-breakdown"></dl><p class="complexity-note">표시된 악보의 구조를 기준으로 산정한 추정값입니다. BPM, 카운팅 표시, 훈련 모드, 타격 정확도는 반영하지 않습니다. 실제 체감 난이도는 개인에 따라 달라질 수 있습니다.</p></dialog>
@@ -375,7 +381,7 @@ dialog::backdrop{background:#03080ed9}
 </dialog>
 <dialog id="usageDialog" class="usage-dialog" aria-labelledby="usageTitle">
 <header class="complexity-dialog-head"><h2 id="usageTitle">사용법</h2><button type="button" id="closeHelp" aria-label="사용법 닫기" autofocus>닫기</button></header>
-<ol><li><strong>악보 보기.</strong> 4/4는 한 마디에 4박입니다. 음표가 시작되는 위치에서만 타격하고 쉼표에서는 쉽니다.</li><li><strong>연습하기.</strong> 메트로놈 4박을 기다린 후 아래 타격 패드를 음표마다 터치하세요. 터치 판정이 켜져 있을 때 패드가 나타납니다. PC에서는 패드에 포커스한 뒤 스페이스 키를 누르세요.</li><li><strong>결과 확인.</strong> 연습 중 최근 판정과 최근 8회 타격을 확인할 수 있습니다. 반복 재생이 켜져 있으면 연습 버튼을 다시 눌러 정지한 뒤 악보 표시와 타격 상세를 확인하세요. 누락과 추가 타격은 정확도에 모두 반영됩니다. 다른 재생 버튼은 정지할 때까지 비활성화됩니다.</li><li><strong>리듬듣기.</strong> 해당 악보의 음표 위치에 맞춘 카운팅 음성을 들어 정답을 확인합니다. 듣기만 한 경우 경험치는 지급되지 않습니다.</li><li><strong>새 악보.</strong> 익숙해지면 새 악보를 생성하거나 난이도·BPM을 조절하세요.</li></ol>
+<ol><li><strong>악보 보기.</strong> 4/4는 한 마디에 4박입니다. 음표가 시작되는 위치에서만 타격하고 쉼표에서는 쉽니다.</li><li><strong>연습하기.</strong> 메트로놈 4박을 기다린 후 아래 타격 패드를 음표마다 터치하세요. 터치 판정이 켜져 있을 때 패드가 나타납니다. PC에서는 패드에 포커스한 뒤 스페이스 키를 누르세요.</li><li><strong>결과 확인.</strong> 연습 중 최근 판정과 최근 8회 타격을 확인할 수 있습니다. 반복 재생이 켜져 있으면 연습 버튼을 다시 눌러 정지한 뒤 악보 표시와 타격 상세를 확인하세요. 누락과 추가 타격은 종합 정확도에 반영됩니다. 쉼표는 한 기호씩 준수 여부를 판정해 별도로 표시하며, 타격 입력이 없으면 쉼표 준수율도 평가하지 않습니다. 다른 재생 버튼은 정지할 때까지 비활성화됩니다.</li><li><strong>리듬듣기.</strong> 해당 악보의 음표 위치에 맞춘 카운팅 음성을 들어 정답을 확인합니다. 듣기만 한 경우 경험치는 지급되지 않습니다.</li><li><strong>새 악보.</strong> 익숙해지면 새 악보를 생성하거나 난이도·BPM을 조절하세요.</li></ol>
 <h3>훈련 모드</h3><p>기초: 카운팅과 현재 위치를 표시합니다. 독보: 카운팅을 숨깁니다. 초견: 실시간 판정 없이 새 악보를 1회 평가합니다. 정지 후 결과와 악보 오답을 확인하세요. 초견은 정답을 듣기 전에 먼저 연주하세요.</p>
 <h3>별점과 BPM</h3><p>별점은 악보 구조의 난이도입니다. BPM은 분당 박자 수로 낮을수록 느립니다.</p>
 <h3>기록 저장</h3><p>로그인 없이 시작할 수 있습니다. Google 로그인은 경험치와 기록을 다른 기기에서 불러올 때 사용하세요.</p>
@@ -717,6 +723,7 @@ function draw(){
   svg+=good?`<path data-review="good" d="M${gx} 110 l5 5 -5 5 -5 -5 Z" fill="#365f89">${title}</path>`:`<circle data-review="perfect" cx="${gx}" cy="115" r="5" fill="#14856e">${title}</circle>`;
  }
  if(missing)svg+=`<circle data-review="miss" cx="${gx}" cy="115" r="5" fill="none" stroke="#b13043" stroke-width="2"><title>${positionLabel(idx)} · 누락</title></circle>`;
+ if(result.restCompliance?.violatedSlots.has(idx))svg+=`<rect data-review="rest-error" x="${gx-5}" y="110" width="10" height="10" rx="1" fill="none" stroke="#b13043" stroke-width="2"><title>${positionLabel(idx)} · 쉼표 오타</title></rect>`;
  const group=grouped.get(idx);
  if(group?.length){
   const kind=group.every(e=>e.kind===group[0].kind)?group[0].kind:'extra';
@@ -940,15 +947,44 @@ function assessPattern(p,taps,dt,start=0,unit=3){
  }
  const extraEvents=[];
  for(const t of unmatched){
-  const slot=Math.max(0,Math.min(p.length-1,Math.round((t-start)/dt)));
+  const raw=(t-start)/dt,slot=Math.max(0,Math.min(p.length-1,Math.round(raw)));
   const near=nearestOnset(p,t,dt,start);
   const kind=near.slot>=0&&Math.abs(near.error)>tol+1e-8?(near.error<0?'early':'late'):'extra';
-  extraSlots.add(slot);extraEvents.push({slot,nearSlot:near.slot,error:near.error,kind});
+  extraSlots.add(slot);extraEvents.push({slot,raw,nearSlot:near.slot,error:near.error,kind});
  }
  const hit=matches.size,miss=expected-hit,extra=unmatched.length,total=hit+extra;
  const avg=hit?Math.round(1000*[...matches.values()].reduce((sum,v)=>sum+Math.abs(v.error),0)/hit):null;
  const score=expected+total?Math.round(2000*hit/(expected+total))/10:100;
  return {hit,miss,extra,expected,score,avg,tolMs:Math.round(tol*1000),matchedSlots:new Set(matches.keys()),extraSlots,matchErrors:new Map([...matches].map(([slot,v])=>[slot,v.error])),extraEvents,perfectTol:Math.min(.020,tol*.5)};
+}
+/* One notated rest = one evaluation unit. Match notes first:
+   valid hits (including slightly early attacks from a rest) never enter extraEvents.
+   Classify unmatched attacks using unrounded time in half-open rest spans. */
+function assessRests(bs,r,boundaryEvents=[]){
+ const rests=bs.flatMap((b,i)=>b.filter(t=>!t.hit).map(t=>({slot:i*BEAT+t.offset,end:i*BEAT+t.offset+t.d})));
+ const violatedSlots=new Set(),byEvent=new Map();
+ const evaluated=rests.length>0&&r.hit+r.extra>0;
+ if(evaluated)for(const e of [...(r.extraEvents||[]),...boundaryEvents]){
+  if(!Number.isFinite(e.raw))continue;
+  const nearest=Math.round(e.raw),pos=Math.abs(e.raw-nearest)<1e-8?nearest:e.raw;
+  const rest=rests.find(x=>pos>=x.slot&&pos<x.end);
+  if(rest){violatedSlots.add(rest.slot);byEvent.set(e,rest.slot);}
+ }
+ const total=rests.length,violated=violatedSlots.size,correct=evaluated?total-violated:null;
+ return {total,correct,violated,rate:evaluated?Math.round(1000*correct/total)/10:null,evaluated,violatedSlots,byEvent,boundaryEvents};
+}
+/* The base scorer assigns early inputs near a loop boundary to the next pass.
+   Recover physically-in-previous-pass errors for rest diagnostics only.
+   Protect any input in the next note's accepted window from prior-rest marking. */
+function restBoundaryEvents(a,round){
+ if(!a.loop)return [];
+ const edge=a.start+(round+1)*a.duration,tol=tolerance(a.dt,a.unit);
+ return (a.taps.get(round+1)||[]).filter(t=>Number.isFinite(t)&&t<edge-1e-8).flatMap(t=>{
+  const near=nearestOnset(a.pattern,t,a.dt,edge);
+  if(near.slot>=0&&Math.abs(near.error)<=tol+1e-8)return [];
+  const raw=(t-(edge-a.duration))/a.dt;
+  return raw>=0&&raw<a.pattern.length?[{raw,slot:Math.max(0,Math.min(a.pattern.length-1,Math.round(raw))),kind:'boundary'}]:[];
+ });
 }
 function positionLabel(slot){
  const bar=Math.floor(slot/BAR)+1,beat=Math.floor(slot%BAR/BEAT)+1,offset=slot%BEAT;
@@ -971,15 +1007,20 @@ function reviewRows(r,p){
  }
  for(const e of r.extraEvents||[]){
   const timing=e.nearSlot>=0?' · 기준 '+positionLabel(e.nearSlot):'';
-  const label=positionLabel(e.slot)+' 부근'+(e.kind==='extra'?'':timing);
+  const restSlot=r.restCompliance?.byEvent.get(e);
+  const label=restSlot!==undefined?positionLabel(restSlot)+' 쉼표'+(e.kind==='extra'?'':timing):positionLabel(e.slot)+' 부근'+(e.kind==='extra'?'':timing);
   const value=e.kind==='early'?'빠름 '+signedTiming(e.error):e.kind==='late'?'늦음 '+signedTiming(e.error):'추가 타격';
-  rows.push({slot:e.slot,kind:'error',label,value});
+  rows.push({slot:restSlot??e.slot,kind:'error',label,value});
+ }
+ for(const e of r.restCompliance?.boundaryEvents||[]){
+  const slot=r.restCompliance.byEvent.get(e);
+  if(slot!==undefined)rows.push({slot,kind:'error',label:positionLabel(slot)+' 쉼표',value:'반복 경계 오타'});
  }
  return rows.sort((a,b)=>a.slot-b.slot);
 }
 function resetAssessment(){
  clearTapFeedback();lastResult=null;lastAssessment=null;$('assessment').hidden=true;$('progressAward').hidden=true;
- $('reviewDetails').open=false;$('reviewDetails').hidden=true;$('reviewList').innerHTML='';
+ $('reviewDetails').open=false;$('reviewDetails').hidden=true;$('reviewList').innerHTML='';$('restReviewLegend').hidden=true;
 }
 function showAssessment(r,round,firstSight,reward){
  lastResult=r;lastAssessment={round,firstSight,reward};
@@ -995,8 +1036,13 @@ function renderAssessment(){
  $('assessScore').textContent=r.score.toFixed(1)+'%';$('assessMeter').value=r.score;
  $('hitCount').textContent=r.hit+'/'+r.expected;$('missCount').textContent=String(r.miss);$('extraCount').textContent=String(r.extra);
  $('timingError').textContent=r.avg===null?'–':r.avg+'ms';
+ const rest=r.restCompliance||assessRests(beats,r),restValue=$('restAssessValue');
+ restValue.textContent=!rest.total?'–':!rest.evaluated?'미평가':rest.rate.toFixed(rest.rate%1?1:0)+'%';
+ restValue.setAttribute('data-state',!rest.evaluated?'none':rest.violated?'error':'clean');
+ $('restAssessDetail').textContent=!rest.total?'쉼표 없음 · 해당 없음':!rest.evaluated?'타격 입력 없음':rest.correct+'/'+rest.total+'개 준수 · 오타 '+rest.violated+'개';
+ $('restReviewLegend').hidden=!rest.evaluated||!rest.violated;
  $('progressAward').hidden=!reward;if(reward){$('earnedXp').textContent='+'+reward.xp+' XP';$('earnedNote').textContent=reward.note;}
- $('assessDesc').textContent='허용 ±'+r.tolMs+'ms · 빠름/늦음은 허용 범위를 벗어난 추가 입력에 해당합니다.';
+ $('assessDesc').textContent='허용 ±'+r.tolMs+'ms · 쉼표 준수율은 종합 정확도와 별도 평가합니다.';
  $('assessGuide').textContent=r.hit===0&&r.extra===0?'타격 패드를 음표 위치마다 터치하세요. 입력이 없으면 기록하지 않습니다.':r.score>=90?'같은 악보를 안정적으로 치면 새 악보 또는 조금 빠른 BPM에 도전하세요.':'같은 악보로 다시 연습하거나 정지 후 BPM을 낮춰 보세요.';
  const rows=reviewRows(r,pattern);
  $('reviewDetails').hidden=!rows.length;
@@ -1032,6 +1078,7 @@ function finalizeRounds(now,force=false){
  const grace=force?0:.045;
  while(now>=a.start+(a.round+1)*a.duration+grace&& (a.loop||a.round===0)){
  const round=a.round++,r=assessPattern(a.pattern,a.taps.get(round)||[],a.dt,a.start+round*a.duration,a.unit);
+ r.restCompliance=assessRests(a.notation,r,restBoundaryEvents(a,round));
  a.taps.delete(round);const reward=recordCompletedRound(r,a,round+1);showAssessment(r,round+1,a.firstSight&&round===0,reward);
  }
 }
@@ -1211,11 +1258,15 @@ function patternSignature(bs){return bs.map(b=>b.map(t=>t.d.toString(16)+(t.hit?
 function roundSkills(bs,r){
  const a=Array(12).fill(0);
  bs.forEach((b,i)=>b.forEach(t=>{
-  const pos=i*BEAT+t.offset,s=t.hit?SKILL_DUR.indexOf(t.d):5;
+  if(!t.hit)return;
+  const pos=i*BEAT+t.offset,s=SKILL_DUR.indexOf(t.d);
   if(s<0)return;
   a[s*2+1]++;
-  if(t.hit?r.matchedSlots.has(pos):![...r.extraSlots].some(k=>k>=pos&&k<pos+t.d))a[s*2]++;
+  if(r.matchedSlots.has(pos))a[s*2]++;
  }));
+ const rest=r.restCompliance||assessRests(bs,r);
+ // Unplayed rounds are not recorded; no automatic rest mastery from silence.
+ if(rest.evaluated){a[10]=rest.correct;a[11]=rest.total;}
  return a;
 }
 function recordCompletedRound(r,a,round){
