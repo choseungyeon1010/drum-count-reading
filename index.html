@@ -435,7 +435,7 @@ input[type=range],input[type=checkbox],.dock-tempo input{accent-color:var(--acce
 .playback-dock .actions button:disabled,.settings-panel .field select:disabled{background:var(--disabled-bg);border-color:var(--line);color:var(--disabled-ink)}
 #practice:disabled .action-subtitle,.playback-dock .actions button:disabled .action-subtitle{color:var(--disabled-ink)}
 /* Preserve feedback semantics: red stop/missed, amber extra/points, green correct. */
-</style></head><body><main><header class="app-header"><h1>Rhythm Counting Training</h1><span class="version">v3.5.2</span></header>
+</style></head><body><main><header class="app-header"><h1>Rhythm Counting Training</h1><span class="version">v3.5.3</span></header>
 <div class="progress-bar" aria-label="나의 훈련 기록">
   <button id="progressOverview" class="progress-overview" type="button" aria-haspopup="dialog" aria-controls="progressDialog">
     <span id="progressLevel" class="progress-level">Lv. 1</span>
@@ -468,7 +468,7 @@ input[type=range],input[type=checkbox],.dock-tempo input{accent-color:var(--acce
 <h3>기록 저장</h3><p>로그인 없이 시작할 수 있습니다. Google 로그인은 경험치와 기록을 다른 기기에서 불러올 때 사용하세요.</p>
 <button type="button" id="helpEasyStart" class="primary">4분음표 · 60 BPM으로 시작</button>
 </dialog>
-</main><footer class="playback-dock" id="playbackDock" aria-label="고정 재생 컨트롤"><div class="dock-inner"><div class="dock-tempo"><div class="tempo-stepper"><button type="button" id="bpmDown" aria-label="BPM 5 낮추기">−</button><label for="bpm" id="bpmText" class="tempo-value">80 BPM</label><button type="button" id="bpmUp" aria-label="BPM 5 높이기">+</button></div><input id="bpm" aria-label="템포 (BPM)" type="range" min="35" max="140" value="80" step="5"><button id="new" aria-label="새로운 악보 생성">↻ 새 악보</button></div><div class="dock-state"><div id="status" class="status" role="status" aria-live="off">준비 · 연습하기 → 타격 패드</div><div class="pulse" id="pulse" aria-label="박자 표시"><span>1</span><span>2</span><span>3</span><span>4</span></div></div><button type="button" id="tapPad" class="tap-pad" hidden aria-label="리듬 타격 패드. 화면을 터치하거나 스페이스 키를 누르세요."><span id="tapPadLabel">타격 패드</span><small id="tapPadHint">음표마다 한 번씩 터치</small></button><div class="row actions"><button type="button" class="primary" id="practice" aria-label="연습하기" aria-describedby="practiceHint"><span class="action-title"><span id="practiceSymbol" class="play-symbol" aria-hidden="true">▶</span><span id="practiceLabel">연습하기</span></span><span id="practiceHint" class="action-subtitle">클릭 + 터치</span></button><button type="button" id="listen" aria-label="리듬듣기" aria-describedby="listenHint"><span class="action-title"><span id="listenSymbol" class="play-symbol" aria-hidden="true">▶</span><span id="listenLabel">리듬듣기</span></span><span id="listenHint" class="action-subtitle">카운팅 정답</span></button></div><span id="sessionAnnouncement" class="sr-only" role="status" aria-live="polite"></span></div></footer>
+</main><footer class="playback-dock" id="playbackDock" aria-label="고정 재생 컨트롤"><div class="dock-inner"><div class="dock-tempo"><div class="tempo-stepper"><button type="button" id="bpmDown" aria-label="BPM 5 낮추기">−</button><label for="bpm" id="bpmText" class="tempo-value">80 BPM</label><button type="button" id="bpmUp" aria-label="BPM 5 높이기">+</button></div><input id="bpm" aria-label="템포 (BPM)" type="range" min="30" max="150" value="80" step="5"><button id="new" aria-label="새로운 악보 생성">↻ 새 악보</button></div><div class="dock-state"><div id="status" class="status" role="status" aria-live="off">준비 · 연습하기 → 타격 패드</div><div class="pulse" id="pulse" aria-label="박자 표시"><span>1</span><span>2</span><span>3</span><span>4</span></div></div><button type="button" id="tapPad" class="tap-pad" hidden aria-label="리듬 타격 패드. 화면을 터치하거나 스페이스 키를 누르세요."><span id="tapPadLabel">타격 패드</span><small id="tapPadHint">음표마다 한 번씩 터치</small></button><div class="row actions"><button type="button" class="primary" id="practice" aria-label="연습하기" aria-describedby="practiceHint"><span class="action-title"><span id="practiceSymbol" class="play-symbol" aria-hidden="true">▶</span><span id="practiceLabel">연습하기</span></span><span id="practiceHint" class="action-subtitle">클릭 + 터치</span></button><button type="button" id="listen" aria-label="리듬듣기" aria-describedby="listenHint"><span class="action-title"><span id="listenSymbol" class="play-symbol" aria-hidden="true">▶</span><span id="listenLabel">리듬듣기</span></span><span id="listenHint" class="action-subtitle">카운팅 정답</span></button></div><span id="sessionAnnouncement" class="sr-only" role="status" aria-live="polite"></span></div></footer>
 <!-- Noto Music glyph outlines (Copyright 2018 Google Inc.), SIL Open Font License 1.1.
 Full license: PREAMBLE
  .
@@ -853,7 +853,7 @@ function restoreSettings(){
  if(!data||typeof data!=='object')return;
  for(const id of selectIds){
  const el=$(id),v=String(data[id]);
- if(id==='bpm'){const n=Number(v);if(Number.isFinite(n)&&n>=35&&n<=140)el.value=String(Math.round(n/5)*5);}
+ if(id==='bpm'){const n=Number(v);if(Number.isFinite(n)&&n>=30&&n<=150)el.value=String(Math.round(n/5)*5);}
  else if(Array.from(el.options).some(o=>o.value===v))el.value=v;
  }
  for(const id of checkIds)safeChecked(id,data[id]);
@@ -868,12 +868,12 @@ function refreshSettingsSummary(){
 function updateTempoControls(locked=running||starting){
  const bpm=Number($('bpm').value);
  $('bpmText').textContent=bpm+' BPM';
- $('bpmDown').disabled=locked||bpm<=35;
- $('bpmUp').disabled=locked||bpm>=140;
+ $('bpmDown').disabled=locked||bpm<=30;
+ $('bpmUp').disabled=locked||bpm>=150;
 }
 function adjustTempo(delta){
  if(running||starting)return;
- const bpm=Math.max(35,Math.min(140,Number($('bpm').value)+delta));
+ const bpm=Math.max(30,Math.min(150,Number($('bpm').value)+delta));
  $('bpm').value=String(bpm);updateTempoControls();saveSettings();
 }
 function saveSettings(){
@@ -1110,7 +1110,7 @@ function validRound(e){
  const int=(x,min,max)=>Number.isInteger(x)&&x>=min&&x<=max;
  if(!e||typeof e!=='object'||typeof e.id!=='string'||!/^[a-f0-9]{32}$/.test(e.id)||!int(e.at,1577836800000,4102444800000)||
  !['basic','reading','sight','custom'].includes(e.mode)||typeof e.sight!=='boolean'||(e.sight&&e.mode!=='sight')||
- !int(e.bpm,35,140)||e.bpm%5!==0||![1,2,4].includes(e.bars)||!int(e.stars,1,5)||
+ !int(e.bpm,30,150)||e.bpm%5!==0||![1,2,4].includes(e.bars)||!int(e.stars,1,5)||
  !int(e.score,0,1000)||!int(e.hit,0,96)||!int(e.extra,0,10000)||!int(e.expected,1,96)||e.hit>e.expected||e.hit+e.extra<1||
  e.score!==Math.round(2000*e.hit/(e.expected+e.hit+e.extra))||!int(e.seconds,1,120)||
  typeof e.p!=='string'||e.p.length>220||!/^([2346c][01])+(\.([2346c][01])+)*$/.test(e.p)||
