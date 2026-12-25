@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://drum-count-reading.vercel.app/</loc></url>
+  <url><loc>https://drum-count-reading.vercel.app/guide</loc></url>
+  <url><loc>https://drum-count-reading.vercel.app/counting</loc></url>
+  <url><loc>https://drum-count-reading.vercel.app/sight-reading</loc></url>
+  <url><loc>https://drum-count-reading.vercel.app/faq</loc></url>
+  <url><loc>https://drum-count-reading.vercel.app/about</loc></url>
 </urlset>
