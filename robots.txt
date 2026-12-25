@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://drum-count-reading.vercel.app/sitemap.xml

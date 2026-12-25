@@ -1,10 +1,13 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Rhythm Counting Training</title>
-<meta name="description" content="4·8·16분음표와 3·6연음까지. 드럼 리듬 독보·초견, 리듬 듣기 및 터치 정확도 훈련.">
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>드럼 악보·리듬 독보 연습 | Rhythm Counting Training</title>
+<meta name="description" content="드럼 악보 읽기와 리듬 카운팅을 연습하세요. 4·8·16분음표와 3·6연음, 독보·초견 모드, 30–150 BPM 메트로놈, 터치 타격 정확도와 쉼표 준수율을 지원하는 무료 훈련 웹앱입니다.">
+<link rel="canonical" href="https://drum-count-reading.vercel.app/">
+<meta name="robots" content="index, follow">
+<meta name="google-site-verification" content="S3seEt5aMN3uAC2Bk8-4zTxWMw258f1EcRmAa0yM16g">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="Rhythm Counting Training">
 <meta property="og:title" content="Rhythm Counting Training">
-<meta property="og:description" content="4·8·16분음표와 3·6연음까지. 드럼 리듬 독보·초견, 리듬 듣기 및 터치 정확도 훈련.">
+<meta property="og:description" content="드럼 악보 읽기와 리듬 카운팅을 연습하세요. 4·8·16분음표와 3·6연음, 독보·초견 모드, 30–150 BPM 메트로놈, 터치 타격 정확도와 쉼표 준수율을 지원하는 무료 훈련 웹앱입니다.">
 <meta property="og:url" content="https://drum-count-reading.vercel.app/">
 <meta property="og:image" content="https://drum-count-reading.vercel.app/rhythm-counting-share-v1.png">
 <meta property="og:image:secure_url" content="https://drum-count-reading.vercel.app/rhythm-counting-share-v1.png">
@@ -14,9 +17,39 @@
 <meta property="og:image:alt" content="Rhythm Counting Training — 4분·8분·16분음표 카운팅 예시로 드럼 리듬 독보 및 초견 훈련을 소개하는 이미지">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Rhythm Counting Training">
-<meta name="twitter:description" content="4·8·16분음표와 3·6연음까지. 드럼 리듬 독보·초견, 리듬 듣기 및 터치 정확도 훈련.">
+<meta name="twitter:description" content="드럼 악보 읽기와 리듬 카운팅을 연습하세요. 4·8·16분음표와 3·6연음, 독보·초견 모드, 30–150 BPM 메트로놈, 터치 타격 정확도와 쉼표 준수율을 지원하는 무료 훈련 웹앱입니다.">
 <meta name="twitter:image" content="https://drum-count-reading.vercel.app/rhythm-counting-share-v1.png">
 <meta name="twitter:image:alt" content="Rhythm Counting Training — 4분·8분·16분음표 카운팅 예시로 드럼 리듬 독보 및 초견 훈련을 소개하는 이미지">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://drum-count-reading.vercel.app/#website",
+      "name": "Rhythm Counting Training",
+      "url": "https://drum-count-reading.vercel.app/",
+      "inLanguage": "ko",
+      "description": "드럼 악보 읽기와 리듬 카운팅을 연습하세요. 4·8·16분음표와 3·6연음, 독보·초견 모드, 30–150 BPM 메트로놈, 터치 타격 정확도와 쉼표 준수율을 지원하는 무료 훈련 웹앱입니다."
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://drum-count-reading.vercel.app/#app",
+      "name": "Rhythm Counting Training",
+      "url": "https://drum-count-reading.vercel.app/",
+      "description": "드럼 악보 읽기와 리듬 카운팅을 연습하세요. 4·8·16분음표와 3·6연음, 독보·초견 모드, 30–150 BPM 메트로놈, 터치 타격 정확도와 쉼표 준수율을 지원하는 무료 훈련 웹앱입니다.",
+      "inLanguage": "ko",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "image": "https://drum-count-reading.vercel.app/rhythm-counting-share-v1.png",
+      "isAccessibleForFree": true,
+      "isPartOf": {
+        "@id": "https://drum-count-reading.vercel.app/#website"
+      }
+    }
+  ]
+}
+</script>
 <style>
 /* Rhythm Counting Training · console edition · v3.6
    Titanium Blue: practical instrument-panel styling, not a DAW imitation. */
@@ -75,6 +108,8 @@ button.primary:disabled{background:var(--disabled-bg);color:var(--disabled-ink);
 /* Compact masthead and actual training progress, no decorative metrics. */
 .topbar{display:grid;gap:12px;margin-bottom:16px;min-width:0}
 .app-header{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0}
+.app-name{min-width:0}
+.app-purpose{font-size:12px;line-height:1.35;color:var(--muted);margin-top:4px}
 .app-header h1{font-size:clamp(20px,5.1vw,29px);line-height:1.16;letter-spacing:-.6px;font-weight:780;min-width:0;overflow-wrap:anywhere}
 .version{flex:none;color:var(--subtle);font-size:11px;letter-spacing:.15px}
 .progress-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;gap:8px;min-width:0}
@@ -354,7 +389,7 @@ dialog::backdrop{background:#03080ed9}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
-</style></head><body><main><div class="topbar"><header class="app-header"><h1>Rhythm Counting Training</h1><span class="version">v3.6.4</span></header>
+</style></head><body><main><div class="topbar"><header class="app-header"><div class="app-name"><h1>Rhythm Counting Training</h1><p class="app-purpose">드럼 악보 읽기 · 리듬 카운팅 · 초견 연습</p></div><span class="version">v3.6.5</span></header>
 <div class="progress-bar" aria-label="나의 훈련 기록">
   <button id="progressOverview" class="progress-overview" type="button" aria-haspopup="dialog" aria-controls="progressDialog">
     <span id="progressLevel" class="progress-level">Lv. 1</span>
